@@ -1,13 +1,13 @@
 package com.example.biblitecaDuoc.model;
-import io.micrometer.common.lang.NonNull;
-import lombok.AllArgsConstructor;
+//import io.micrometer.common.lang.NonNull;
+//import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+//import lombok.EqualsAndHashCode;
+//import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+//import lombok.RequiredArgsConstructor;
+//import lombok.Setter;
+//import lombok.ToString;
 
 @Data // Genera GETTER, SETTER, TOSTRING , EQUAL, HASHCODE Y UN CONTRUCTOR CON LOS CAMPOS REQUERIDOS. NO USAGES
 //@AllArgsConstructor // Genera un constructor con todos los campos
@@ -25,6 +25,8 @@ public class Libro {
     public Libro(String autor) {
         this.autor = autor;
     }
+
+    //contructor sin parametros
     public Libro(int id, String isbn, String titulo, String editorial, int fechaPublicacion, String autor) {
         this.id = id;
         this.isbn = isbn;

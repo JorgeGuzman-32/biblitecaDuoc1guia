@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+//import org.yaml.snakeyaml.events.Event.ID;
 
 import com.example.biblitecaDuoc.model.Libro;
 import com.example.biblitecaDuoc.repository.LibroRepository;
@@ -14,23 +15,34 @@ public class LibroService {
     @Autowired
     private LibroRepository libroRepository;
 
-    public List<Libro> geLibros(){
-        return libroRepository.obteneLibros();
+
+    //Lista todos los libros
+    public List<Libro> getLibros(){
+        return libroRepository.obtenerLibros();
     }
 
+    //Lista libro por id
+    public Libro getLibroId(int id) {
+        return libroRepository.buscarPorId(id);
+    }
+
+    //Lista libro por isbn
+    public Libro getLibroIsbn(String isbn) {
+        return libroRepository.buscarPorIsbn(isbn);
+    }
+
+    //agrega un libro
     public Libro saveLibro(Libro libro) {
         return libroRepository.guardaLibro(libro);
 
     }
     
-    public Libro getLibroId(int id) {
-        return libroRepository.buscarPorId(id);
-    }
-
+    //actualiza un libro
     public Libro updateLibro(Libro libro){
-        return libroRepository.actualizaLibro(libro);
+        return libroRepository.actualizarLibro(libro);
     }
 
+    //elimina un libro
     public String deleteLibro(int id){
         libroRepository.eliminarLibro(id);
         return "Producto eliminado";

@@ -16,14 +16,14 @@ public class LibroRepository {
     private List<Libro> listaLibros = new ArrayList<>();
 
 
-    // Retorna todos los libros
+    // Lista todos los libros
 
-    public List<Libro> obteneLibros() {
+    public List<Libro> obtenerLibros() {
     return listaLibros;
 
     }
 
-    //Buscar por ID 
+    //listar libro por id
 
     public Libro buscarPorId(int id) {
         for (Libro libro : listaLibros){
@@ -34,7 +34,7 @@ public class LibroRepository {
         return null;
     }
 
-    //buscar libro por isbn
+    //listar libro por isbn
     public Libro buscarPorIsbn(String isbn) {
         for (Libro libro : listaLibros){
             if (libro.getIsbn().equals(isbn) ){
@@ -44,14 +44,14 @@ public class LibroRepository {
         return null;
     }
     
-    //Guardar Libro
+    //agrega un libro
     public Libro guardaLibro(Libro lib){
         listaLibros.add(lib);
         return lib;
     }
 
     //Actualizar libro
-    public Libro actualizaLibro(Libro lib) {
+    public Libro actualizarLibro(Libro lib) {
         int id = 0;
         int idPosicion = 0;
 
@@ -59,7 +59,6 @@ public class LibroRepository {
             if (listaLibros.get(i).getId() == lib.getId()) {
                 id = lib.getId();
                 idPosicion = i;
-
             }
 
         }
@@ -76,6 +75,8 @@ public class LibroRepository {
         return libro1;
     }
 
+
+    //Eliminar un libro
 
      //Opcion numero 1 para eliminar
     public void eliminarLibro(int id) {
