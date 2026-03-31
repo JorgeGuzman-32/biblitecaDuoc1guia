@@ -1,6 +1,8 @@
 package com.example.biblitecaDuoc.repository;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
@@ -104,6 +106,12 @@ public class LibroRepository {
     //Opcion numero 3 para eliminar
     public void eliminarLibro3 (int id) {
         listaLibros.removeIf(x -> x.getId() == id);
+    }
+
+
+    public List<Libro> ordenarPorFechaPublicacion() {
+        listaLibros.sort(Comparator.comparing(Libro::getFechaPublicacion));
+        return listaLibros;
     }
 
 }

@@ -13,6 +13,10 @@ java {
 	}
 }
 
+tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+	options.compilerArgs += ['-parameters']
+}
+
 configurations {
 	compileOnly {
 		extendsFrom annotationProcessor

@@ -22,11 +22,14 @@ public class Libro {
     private String editorial;
     private int fechaPublicacion;
     private String autor;
+
+
+    //Construtor sin parametros
     public Libro(String autor) {
         this.autor = autor;
     }
 
-    //contructor sin parametros
+    //contructor con parametros
     public Libro(int id, String isbn, String titulo, String editorial, int fechaPublicacion, String autor) {
         this.id = id;
         this.isbn = isbn;
