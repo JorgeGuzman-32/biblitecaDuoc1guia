@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.biblitecaDuoc.model.Libro;
 import com.example.biblitecaDuoc.service.LibroService;
 
-
+s
 
 @RestController
 @RequestMapping("api/v1/libros")
