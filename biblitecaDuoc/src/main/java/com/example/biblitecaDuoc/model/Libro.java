@@ -1,6 +1,18 @@
 package com.example.biblitecaDuoc.model;
 //import io.micrometer.common.lang.NonNull;
 //import lombok.AllArgsConstructor;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/*
 import lombok.Data;
 //import lombok.EqualsAndHashCode;
 //import lombok.Getter;
@@ -41,5 +53,35 @@ public class Libro {
 
 }
 
+
+ */
+@Entity
+@Table(name = "libros")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
+public class Libro {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column(unique = true, length = 15, nullable = false)
+    private String isbn;
+
+    @Column(length = 100, nullable = false)
+    private String titulo;
+
+    @Column(length = 50, nullable = false)
+    private String editorial;
+
+    @Column(name = "fecha_publicacion", nullable = false)
+    private String fechaPublicacion;
+
+    @Column(length = 50, nullable = false)
+    private String autor;   
+
+}
 
 

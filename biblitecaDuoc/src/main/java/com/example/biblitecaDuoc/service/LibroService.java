@@ -4,6 +4,16 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.example.biblitecaDuoc.model.Libro;
+import com.example.biblitecaDuoc.repository.LibroRepository;
+
+import jakarta.transaction.Transactional;
+
+/* 
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 //import org.yaml.snakeyaml.events.Event.ID;
 
 import com.example.biblitecaDuoc.model.Libro;
@@ -47,8 +57,31 @@ public class LibroService {
         libroRepository.eliminarLibro(id);
         return "Producto eliminado";
 
+    }   
+}
+*/
+
+@Service
+@Transactional
+
+public class LibroService {
+    @Autowired
+    private LibroRepository libroRepository;
+
+    public List<Libro> findAll() {
+        return libroRepository.findAll();
     }
 
-    
+    public Libro findById(long id) {
+        return libroRepository.findById(id).get();
+    }
+
+    public Libro save(Libro libro) {
+        return libroRepository.save(libro);     
+    }
+
+    public void deleteById(long id) {
+        libroRepository.deleteById(id);
+    }       
     
 }
